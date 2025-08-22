@@ -1,0 +1,5 @@
+# VMware4 VMDK disk image
+0	string/b	VMDK		 VMware4 disk image
+!:mime filesystem/vmdk
+0	string/b	KDMV		 VMware4 disk image
+!:mime filesystem/vmdk
