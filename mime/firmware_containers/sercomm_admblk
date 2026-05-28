@@ -1,0 +1,4 @@
+# SerComm Firmware (aDmBlK=)
+0x38    string  aDmBlK=     SerComm firmware image,
+!:mime firmware/sercomm
+>0x32   ubeshort x   version: %x
