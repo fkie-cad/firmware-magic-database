@@ -1,0 +1,5 @@
+# NetComm encrypted image: same magic as the D-Link encrypted image, followed by the original size and the block size
+# (both big endian), e.g. NL19MESH, NF20MESH, NF71
+0	string	encrpted_img
+>16	belong	0x20000	NetComm encrypted firmware image
+!:mime	firmware/netcomm-encrpted-img
