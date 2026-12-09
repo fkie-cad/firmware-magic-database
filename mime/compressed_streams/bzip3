@@ -1,0 +1,5 @@
+# Bzip3
+# See https://github.com/kspalaiologos/bzip3/blob/master/doc/bzip3_format.md
+0   string  BZ3v1   BZip3 compressed data,
+!:mime  application/bzip3
+>5  ulelong x   Max Block Size %d
