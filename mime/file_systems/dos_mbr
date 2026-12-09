@@ -1,3 +1,25 @@
 # DOS/MBR signifier (55AA)
-0x1FE      string   \x55\xAA     DOS boot sector
-!:mime filesystem/dosmbr
+# x86 boot sector without a valid partition table (e.g. a volume boot record)
+# lower strength so that the DOS/MBR entries below and other file systems
+# starting with a jump instruction (e.g. FAT, NTFS) take precedence
+0x0 byte    0xeb
+>0x1FE      string   \x55\xAA     x86 boot sector
+!:strength -30
+0x0 byte    0xe9
+>0x1FE      string   \x55\xAA     x86 boot sector
+!:strength -30
+
+# status of drive (should be 0x00 or 0x80)
+0x1BE       byte     0x00
+# partition type of partition 1 should not be 0 (empty)
+>0x1C2      ubyte    >0x00
+# number of sectors in partition 1 should be >0
+>>0x1CA     ulelong  >0
+>>>0x1FE    leshort  0xAA55       DOS/MBR boot sector
+!:mime  filesystem/dosmbr
+
+0x1BE       byte     0x80
+>0x1C2      ubyte    >0x00
+>>0x1CA     ulelong  >0
+>>>0x1FE    leshort  0xAA55       DOS/MBR boot sector
+!:mime  filesystem/dosmbr
